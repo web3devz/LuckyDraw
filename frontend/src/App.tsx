@@ -7,6 +7,7 @@ type Tab = 'draws' | 'create'
 export default function App() {
   const account = useCurrentAccount()
   const [tab, setTab] = useState<Tab>('draws')
+  const [selectedDrawId, setSelectedDrawId] = useState('')
   return (
     <div className="app">
       <header className="header">
@@ -52,7 +53,18 @@ export default function App() {
                 </button>
               ))}
             </nav>
-            <main>{tab === 'draws' && <ActiveDraws />}{tab === 'create' && <CreateDraw onSuccess={() => setTab('draws')} />}</main>
+            <main>
+              {tab === 'draws' && <ActiveDraws initialDrawId={selectedDrawId} />}
+              {tab === 'create' && (
+                <CreateDraw
+                  onSuccess={() => setTab('draws')}
+                  onCreated={(id) => {
+                    setSelectedDrawId(id)
+                    setTab('draws')
+                  }}
+                />
+              )}
+            </main>
           </div>
         </div>
       )}
