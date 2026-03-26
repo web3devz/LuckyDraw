@@ -1,0 +1,4 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#f43f5e;--accent-dim:#e11d48;--bg:#0f0308;--surface:#1a0510;--surface2:#250818;--border:#3d1028;--text:#f0d0e0;--muted:#8a5070;--success:#4ade80;--error:#f87171}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;font-size:17px}
+a{color:var(--accent);text-decoration:none}
